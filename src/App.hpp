@@ -14,8 +14,8 @@ class App
 public:
 	struct Args
 	{
-		std::filesystem::path model;
-		cv::VideoCapture video;
+		std::filesystem::path modelPath;
+		cv::VideoCapture videoCapture;
 	};
 
 	explicit App( const Args& args );
@@ -24,7 +24,7 @@ public:
 
 private:
 	void update( cv::Mat& frame );
-	void updateFps( cv::Mat& frame );
+	void updateFps();
 	bool handleKey( int key );
 
 	cv::VideoCapture m_video;

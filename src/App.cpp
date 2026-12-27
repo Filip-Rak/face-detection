@@ -53,7 +53,7 @@ bool closed()
 }
 }  // namespace
 
-App::App( const Args& args ) : m_detector( args.model ), m_video( args.video ) {}
+App::App( const Args& args ) : m_detector( args.modelPath ), m_video( args.videoCapture ) {}
 
 void App::run()
 {
@@ -95,10 +95,13 @@ void App::update( cv::Mat& frame )
 			overlay::drawLandmarks( frame, face );
 	}
 
-	updateFps( frame );
+	updateFps();
+
+	if ( m_fps.show )
+		overlay::drawFps( frame, m_fps.value );
 }
 
-void App::updateFps( cv::Mat& frame )
+void App::updateFps()
 {
 	constexpr auto interval = std::chrono::milliseconds{ 500 };
 	const auto now          = Fps::Clock::now();
@@ -111,9 +114,6 @@ void App::updateFps( cv::Mat& frame )
 	m_fps.value  = m_fps.frames / std::chrono::duration< double >( elapsed ).count();
 	m_fps.frames = 0;
 	m_fps.start  = now;
-
-	if ( m_fps.show )
-		overlay::drawFps( frame, m_fps.value );
 }
 
 bool App::handleKey( int key )

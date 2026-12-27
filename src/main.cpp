@@ -3,25 +3,18 @@
 #include <cstdlib>
 #include <exception>
 #include <iostream>
-#include <stdexcept>
 
-#include "Load.hpp"
+#include "ParseCli.hpp"
 
 int main( int argc, char* const* argv )
 try
 {
-	if ( argc > 2 )
-		throw std::runtime_error( "Usage: face-detection [video]" );
-
-	fd::App app( {
-	    .model = fd::modelPath( argv[ 0 ] ),
-	    .video = fd::loadVideo( argc, argv ),
-	} );
-
+	const auto args = fd::parseCli( argc, argv );
+	fd::App app( args );
 	app.run();
 }
 catch ( const std::exception& error )
 {
-	std::cerr << "Error: " << error.what() << '\n';
+	std::cerr << "face-detection error:\n" << error.what() << '\n';
 	return EXIT_FAILURE;
 }
