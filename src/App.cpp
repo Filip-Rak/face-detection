@@ -2,7 +2,6 @@
 
 #include <chrono>
 #include <cstddef>
-#include <filesystem>
 #include <print>
 #include <stdexcept>
 
@@ -54,33 +53,33 @@ bool closed()
 }
 }  // namespace
 
-App::App( const std::filesystem::path& model ) : m_detector( model ) {}
+App::App( const Args& args ) : m_detector( args.modelPath ), m_video( args.video ) {}
 
-void App::run( cv::VideoCapture& camera )
+void App::run()
 {
 	cv::Mat frame;
-	if ( !camera.read( frame ) )
+	if ( !m_video.read( frame ) )
 		throw std::runtime_error( "Could not read the first frame" );
 
 	printControls();
 	cv::namedWindow( title, cv::WINDOW_NORMAL );
 	cv::resizeWindow( title, windowWidth, windowHeight );
 
-	m_start = Clock::now();
+	m_fps.start = Fps::Clock::now();
 
 	do
 	{
-		process( frame );
+		update( frame );
 		cv::imshow( title, frame );
 
 		if ( !handleKey( cv::waitKey( 1 ) ) || closed() )
 			break;
-	} while ( camera.read( frame ) );
+	} while ( m_video.read( frame ) );
 
 	cv::destroyAllWindows();
 }
 
-void App::process( cv::Mat& frame )
+void App::update( cv::Mat& frame )
 {
 	const auto faces  = m_detector.detect( frame );
 	const auto filter = filters::list()[ m_filter ];
@@ -96,23 +95,25 @@ void App::process( cv::Mat& frame )
 			overlay::drawLandmarks( frame, face );
 	}
 
-	updateFps();
-	if ( m_showFps )
-		overlay::drawFps( frame, m_fps );
+	updateFps( frame );
 }
 
-void App::updateFps()
+void App::updateFps( cv::Mat& frame )
 {
 	constexpr auto interval = std::chrono::milliseconds{ 500 };
-	const auto now          = Clock::now();
-	const auto elapsed      = now - m_start;
-	++m_frames;
+	const auto now          = Fps::Clock::now();
+	const auto elapsed      = now - m_fps.start;
+
+	++m_fps.frames;
 	if ( elapsed < interval )
 		return;
 
-	m_fps    = m_frames / std::chrono::duration< double >( elapsed ).count();
-	m_frames = 0;
-	m_start  = now;
+	m_fps.value  = m_fps.frames / std::chrono::duration< double >( elapsed ).count();
+	m_fps.frames = 0;
+	m_fps.start  = now;
+
+	if ( m_fps.show )
+		overlay::drawFps( frame, m_fps.value );
 }
 
 bool App::handleKey( int key )
@@ -130,7 +131,7 @@ bool App::handleKey( int key )
 	case 'l':
 	case 'L': m_landmarks = !m_landmarks; break;
 	case 'f':
-	case 'F': m_showFps = !m_showFps; break;
+	case 'F': m_fps.show = !m_fps.show; break;
 	case 'q':
 	case 'Q':
 	case escape: return false;

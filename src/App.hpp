@@ -12,24 +12,37 @@ namespace fd
 class App
 {
 public:
-	explicit App( const std::filesystem::path& model );
+	struct Args
+	{
+		std::filesystem::path modelPath;
+		cv::VideoCapture video;
+	};
 
-	void run( cv::VideoCapture& camera );
+	explicit App( const Args& args );
+
+	void run();
 
 private:
-	void process( cv::Mat& frame );
-	void updateFps();
+	void update( cv::Mat& frame );
+	void updateFps( cv::Mat& frame );
 	bool handleKey( int key );
+
+	cv::VideoCapture m_video;
 
 	FaceDetector m_detector;
 	std::size_t m_filter = 0;
 	bool m_bounds        = true;
 	bool m_landmarks     = false;
-	bool m_showFps       = false;
 
-	using Clock = std::chrono::steady_clock;
-	Clock::time_point m_start;
-	int m_frames = 0;
-	double m_fps = 0;
+	struct Fps
+	{
+		using Clock = std::chrono::steady_clock;
+
+		Clock::time_point start;
+		bool show    = false;
+		int frames   = 0;
+		double value = 0;
+
+	} m_fps;
 };
 }  // namespace fd
