@@ -11,6 +11,9 @@
             "windows": {
                 "program": "${workspaceRoot}/build/clang-release/src/face-detection.exe"
             },
+            "args": [
+                "resources/face_detection_yunet_2026may.onnx"
+            ],
             "problemMatcher": [ ]
         }
     ]

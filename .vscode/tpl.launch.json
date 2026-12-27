@@ -7,6 +7,9 @@
             "request": "launch",
             "program": "${workspaceRoot}/build/clang-debug/src/face-detection",
             "cwd": "${workspaceRoot}",
+            "args": [
+                "resources/face_detection_yunet_2026may.onnx"
+            ],
             "windows": {
                 "program": "${workspaceRoot}/build/clang-debug/src/face-detection.exe"
             }
