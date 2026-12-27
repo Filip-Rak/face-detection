@@ -4,7 +4,7 @@ A C++23 OpenCV application that detects faces in a webcam feed or video file. It
 
 ## Build and run
 
-Use CMake, a C++23 compiler and standard library with `<print>`, and an OpenCV installation with DNN, HighGUI, image processing, object detection and video I/O. The Clang presets use Ninja.
+Use CMake, a C++23 compiler and standard library with `<print>`, and OpenCV 5.1.0 with DNN, HighGUI, image processing, object detection and video I/O. The Clang presets use Ninja.
 
 ```sh
 cmake --preset clang-release

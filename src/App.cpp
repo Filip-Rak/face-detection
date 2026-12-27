@@ -6,13 +6,8 @@
 #include <print>
 #include <stdexcept>
 
-#if __has_include( <opencv2/core/exception.hpp> )
 #include <opencv2/core/exception.hpp>
-#else
-#include <opencv2/core.hpp>
-#endif
 #include <opencv2/core/mat.hpp>
-#include <opencv2/core/version.hpp>
 #include <opencv2/highgui.hpp>
 #include <opencv2/videoio.hpp>
 
@@ -42,10 +37,9 @@ void printControls()
 
 bool closed()
 {
-#if CV_VERSION_MAJOR >= 5 || ( CV_VERSION_MAJOR == 4 && CV_VERSION_MINOR >= 10 )
 	if ( cv::currentUIFramework() == "WAYLAND" )
 		return false;
-#endif
+
 	try
 	{
 		return cv::getWindowProperty( title, cv::WND_PROP_VISIBLE ) < 1;
