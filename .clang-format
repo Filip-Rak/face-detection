@@ -28,8 +28,8 @@ BraceWrapping:
   SplitEmptyNamespace: false
 
 # Short Statements
-AllowShortIfStatementsOnASingleLine: true
-AllowShortLoopsOnASingleLine: true
+AllowShortIfStatementsOnASingleLine: false
+AllowShortLoopsOnASingleLine: false
 AllowShortFunctionsOnASingleLine: Inline   # None | Inline | All | Empty
 AllowShortBlocksOnASingleLine: Empty       # Never | Empty | Always
 AllowShortCaseLabelsOnASingleLine: true
@@ -53,7 +53,7 @@ ReferenceAlignment: Left # Left | Right | Middle
 
 # Includes
 SortIncludes: true
-IncludeBlocks: Regroup   # Preserve | Merge | Regroup
+IncludeBlocks: Preserve   # Preserve | Merge | Regroup
 # IncludeIsMainRegex: ''
 # IncludeCategories:
 #   - Regex: '^<.*>'
