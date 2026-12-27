@@ -9,18 +9,18 @@ Use CMake, a C++23 compiler and standard library with `<print>`, and OpenCV 5.1.
 ```sh
 cmake --preset clang-release
 cmake --build build/clang-release
-./build/clang-release/src/face-detection
+./build/clang-release/src/face-detection resources/face_detection_yunet_2026may.onnx
 ```
 
 For other toolchains, configure with `cmake -S . -B build/local` and build with `cmake --build build/local --config Release`. Set `OpenCV_DIR` to the directory containing `OpenCVConfig.cmake` if CMake cannot locate OpenCV.
 
-The default input is camera 0. Pass a video path as the only argument to process a file at the speed of inference.
+The default input is camera 0. Pass a video path as the second argument to process a file at the speed of inference.
 
 ```sh
-./build/clang-release/src/face-detection recording.mp4
+./build/clang-release/src/face-detection build/clang-debug/src/face-detection resources/face_detection_yunet_2026may.onnx recording.mp4
 ```
 
-CMake copies the bundled [YuNet model](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet) and [license](resources/LICENSE) into `resources/` beside the executable. Keep that folder with the executable when moving it.
+CMake copies the bundled [YuNet model](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet) and [license](resources/LICENSE) into `resources/` beside the executable.
 
 ## Controls
 
@@ -39,4 +39,4 @@ Focus the video window to use the keyboard. The terminal prints the available fi
 - **F** toggles the frame rate.
 - **Q** or **Esc** exits.
 
-Detection runs on the original image content before filtering. The detector scales wide frames down to 640 pixels across and maps detections back to the display resolution. The confidence threshold is 0.8. Missed detections leave faces visible, so review footage before relying on any filter for anonymization.
+Detection runs on the original image content before filtering. The detector scales wide frames down to 640 pixels across and maps detections back to the display resolution. The confidence threshold is 0.8.
