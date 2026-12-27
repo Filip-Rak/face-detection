@@ -2,6 +2,8 @@
 
 #include <stdexcept>
 
+#include <opencv2/videoio.hpp>
+
 namespace fd
 {
 fd::App::Args parseCli( int argc, char* const* argv )
