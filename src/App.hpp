@@ -14,7 +14,7 @@ class App
 public:
 	struct Args
 	{
-		std::filesystem::path modelPath;
+		std::filesystem::path model;
 		cv::VideoCapture video;
 	};
 

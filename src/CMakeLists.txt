@@ -5,6 +5,7 @@ add_executable(${TARGET}
     App.cpp
     FaceDetector.cpp
     Filters.cpp
+    Load.cpp
     Overlay.cpp
 )
 target_link_libraries(${TARGET} PRIVATE ${DEPENDENCIES})

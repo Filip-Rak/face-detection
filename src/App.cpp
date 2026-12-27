@@ -53,7 +53,7 @@ bool closed()
 }
 }  // namespace
 
-App::App( const Args& args ) : m_detector( args.modelPath ), m_video( args.video ) {}
+App::App( const Args& args ) : m_detector( args.model ), m_video( args.video ) {}
 
 void App::run()
 {
