@@ -1,0 +1,15 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${workspaceRoot}/build/clang-debug/src/face-detection",
+            "cwd": "${workspaceRoot}",
+            "windows": {
+                "program": "${workspaceRoot}/build/clang-debug/src/face-detection.exe"
+            }
+        }
+    ]
+}

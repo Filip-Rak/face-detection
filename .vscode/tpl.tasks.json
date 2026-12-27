@@ -1,0 +1,17 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Run Release",
+            "type": "shell",
+            "command": "${workspaceRoot}/build/clang-release/src/face-detection",
+            "options": {
+                "cwd": "${workspaceRoot}"
+            },
+            "windows": {
+                "program": "${workspaceRoot}/build/clang-release/src/face-detection.exe"
+            },
+            "problemMatcher": [ ]
+        }
+    ]
+}
