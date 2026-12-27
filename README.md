@@ -17,7 +17,7 @@ For other toolchains, configure with `cmake -S . -B build/local` and build with 
 The default input is camera 0. Pass a video path as the second argument to process a file at the speed of inference.
 
 ```sh
-./build/clang-release/src/face-detection build/clang-debug/src/face-detection resources/face_detection_yunet_2026may.onnx recording.mp4
+build/clang-debug/src/face-detection resources/face_detection_yunet_2026may.onnx recording.mp4
 ```
 
 CMake copies the bundled [YuNet model](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet) and [license](resources/LICENSE) into `resources/` beside the executable.
